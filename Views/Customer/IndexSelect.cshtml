@@ -1,0 +1,76 @@
+@model List<TP2.Models.CustomerViewModel>
+
+@{
+    ViewData["Title"] = "Clients - Méthode Select";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            ENTITY FRAMEWORK
+        </span>
+        <h1>👥 Clients — Méthode Select</h1>
+        <p class="mb-0">
+            Affichage des clients avec une projection vers CustomerViewModel.
+        </p>
+    </div>
+
+    <div class="cinema-card p-0 overflow-hidden mb-4">
+
+        <div class="p-4">
+            <h4 class="cinema-title mb-1">
+                Résultat de la projection
+            </h4>
+            <p class="cinema-muted mb-0">
+                Nom, email, abonnement et réduction.
+            </p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead style="background:#6B422E;color:white;">
+                    <tr>
+                        <th class="p-3">Nom</th>
+                        <th class="p-3">Email</th>
+                        <th class="p-3">Abonnement</th>
+                        <th class="p-3">Remise</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td class="p-3 cinema-title">
+                                @customer.Name
+                            </td>
+
+                            <td class="p-3 cinema-text">
+                                @customer.Email
+                            </td>
+
+                            <td class="p-3">
+                                <span class="cinema-badge">
+                                    @customer.MembershipName
+                                </span>
+                            </td>
+
+                            <td class="p-3">
+                                <span class="badge rounded-pill px-3 py-2"
+                                      style="background:#E5EBDD;color:#526747;">
+                                    @customer.DiscountPercent %
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+   
+
+</div>

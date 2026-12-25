@@ -1,0 +1,101 @@
+@model TP2.Models.Customer
+
+@{
+    ViewData["Title"] = "Ajouter un client";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CUSTOMER MANAGEMENT
+        </span>
+        <h1>👤 Ajouter un client</h1>
+        <p class="mb-0">Enregistrez un nouveau client et son abonnement.</p>
+    </div>
+
+    <div class="cinema-card mx-auto" style="max-width:700px;">
+
+        <h4 class="cinema-title mb-4">Informations du client</h4>
+
+        @if (ViewBag.Errors != null)
+        {
+            <div class="alert alert-danger rounded-3">
+                <ul class="mb-0">
+                    @foreach (string error in ViewBag.Errors)
+                    {
+                        <li>@error</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <form asp-controller="Customer"
+              asp-action="Create"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">
+                    Nom complet
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Ex : Ahmed Ben Ali" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">
+                    Adresse email
+                </label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Ex : client@email.com" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="MembershipTypeId" class="form-label">
+                    Type d'abonnement
+                </label>
+
+                <select asp-for="MembershipTypeId"
+                        asp-items="ViewBag.MembershipTypes"
+                        class="form-select">
+                    <option value="">-- Choisir un abonnement --</option>
+                </select>
+
+                <span asp-validation-for="MembershipTypeId"
+                      class="text-danger"></span>
+            </div>
+
+            <hr class="cinema-divider mb-4" />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit"
+                        class="cinema-btn cinema-btn-green">
+                    ✔ Enregistrer le client
+                </button>
+
+                <a asp-action="Index"
+                   class="cinema-btn cinema-btn-secondary">
+                    Retour
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

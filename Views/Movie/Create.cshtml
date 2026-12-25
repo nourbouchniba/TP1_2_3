@@ -1,0 +1,114 @@
+@model TP2.Models.Movie
+
+@{
+    ViewData["Title"] = "Ajouter un film";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CINEMA COLLECTION
+        </span>
+        <h1>🎬 Ajouter un film</h1>
+        <p class="mb-0">Ajoutez un nouveau film à votre catalogue.</p>
+    </div>
+
+    <div class="cinema-card mx-auto" style="max-width:700px;">
+
+        <h4 class="cinema-title mb-4">Informations du film</h4>
+
+        <form asp-action="Create"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">
+                    Nom du film
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Ex : Interstellar" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="GenreId" class="form-label">
+                    Genre
+                </label>
+
+                <select asp-for="GenreId"
+                        asp-items="ViewBag.GenreId"
+                        class="form-select">
+                    <option value="">-- Choisir un genre --</option>
+                </select>
+
+                <span asp-validation-for="GenreId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Affiche du film</label>
+
+                <input type="file"
+                       name="imageFile"
+                       id="imageFile"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <div class="mt-3">
+                    <img id="imagePreview"
+                         alt="Aperçu de l'affiche"
+                         class="cinema-poster"
+                         style="display:none;" />
+                </div>
+
+                <small class="cinema-muted">
+                    JPG, JPEG, PNG ou WEBP — 5 Mo maximum.
+                </small>
+            </div>
+
+            <hr class="cinema-divider mb-4" />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit"
+                        class="cinema-btn cinema-btn-green">
+                    ✔ Enregistrer
+                </button>
+
+                <a asp-action="Index"
+                   class="cinema-btn cinema-btn-secondary">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.getElementById("imageFile").addEventListener("change", function (event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById("imagePreview");
+
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            } else {
+                preview.src = "";
+                preview.style.display = "none";
+            }
+        });
+    </script>
+}

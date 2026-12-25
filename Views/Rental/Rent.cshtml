@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Louer un film";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CINEMA COLLECTION
+        </span>
+        <h1>🎟️ Louer un film</h1>
+        <p class="mb-0">Sélectionnez un client pour confirmer la location.</p>
+    </div>
+
+    <div class="cinema-card mx-auto" style="max-width:700px;">
+
+        <h4 class="cinema-title mb-2">Informations de location</h4>
+
+        <p class="cinema-muted mb-4">
+            Film sélectionné : #@ViewBag.MovieId
+        </p>
+
+        <div class="cinema-panel mb-4">
+            <p class="cinema-text mb-0">
+                Choisissez le client qui souhaite louer ce film.
+            </p>
+        </div>
+
+        <form asp-action="Rent" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="movieId"
+                   value="@ViewBag.MovieId" />
+
+            <div class="mb-4">
+                <label class="form-label">
+                    Choisir un client
+                </label>
+
+                <select name="customerId"
+                        asp-items="ViewBag.Customers"
+                        class="form-select"
+                        required>
+                    <option value="">-- Choisir un client --</option>
+                </select>
+            </div>
+
+            <hr class="cinema-divider mb-4" />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit"
+                        class="cinema-btn cinema-btn-green">
+                    ✔ Confirmer la location
+                </button>
+
+                <a asp-controller="Movie"
+                   asp-action="Index"
+                   class="cinema-btn cinema-btn-secondary">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>

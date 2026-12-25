@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "Ajouter un avis";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CINEMA COLLECTION
+        </span>
+        <h1>⭐ Ajouter un avis</h1>
+        <p class="mb-0">Partagez votre opinion sur un film.</p>
+    </div>
+
+    <div class="cinema-card mx-auto" style="max-width:700px;">
+
+        <h4 class="cinema-title mb-4">Votre évaluation</h4>
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
+
+            @if (ViewBag.FixedMovie == true)
+            {
+                <input type="hidden"
+                       name="movieId"
+                       value="@ViewBag.MovieId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Film sélectionné</label>
+                    <input class="form-control"
+                           value="@ViewBag.MovieName"
+                           readonly />
+                </div>
+            }
+            else
+            {
+                <div class="mb-3">
+                    <label class="form-label">Choisir un film</label>
+
+                    <select name="movieId"
+                            asp-items="ViewBag.Movies"
+                            class="form-select"
+                            required>
+                        <option value="">-- Choisir un film --</option>
+                    </select>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label class="form-label">Note sur 5</label>
+
+                <select name="rating" class="form-select" required>
+                    <option value="">-- Choisir une note --</option>
+                    <option value="1">⭐ 1 / 5</option>
+                    <option value="2">⭐⭐ 2 / 5</option>
+                    <option value="3">⭐⭐⭐ 3 / 5</option>
+                    <option value="4">⭐⭐⭐⭐ 4 / 5</option>
+                    <option value="5">⭐⭐⭐⭐⭐ 5 / 5</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Commentaire</label>
+
+                <textarea name="comment"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Écrivez votre avis sur ce film..."
+                          required></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Tags</label>
+
+                <input type="text"
+                       name="tags"
+                       class="form-control"
+                       placeholder="action, émotion, excellent" />
+
+                <small class="cinema-muted">
+                    Séparez les tags par des virgules.
+                </small>
+            </div>
+
+            <hr class="cinema-divider mb-4" />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit"
+                        class="cinema-btn cinema-btn-green">
+                    ✔ Enregistrer l'avis
+                </button>
+
+                <a asp-action="Index"
+                   asp-route-movieId="@(ViewBag.FixedMovie == true ? ViewBag.MovieId : null)"
+                   class="cinema-btn cinema-btn-secondary">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

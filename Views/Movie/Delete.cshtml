@@ -1,0 +1,76 @@
+@model TP2.Models.Movie
+
+@{
+    ViewData["Title"] = "Supprimer un film";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CINEMA COLLECTION
+        </span>
+        <h1>🗑️ Supprimer un film</h1>
+        <p class="mb-0">Vérifiez les informations avant la suppression.</p>
+    </div>
+
+    <div class="cinema-card mx-auto" style="max-width:750px;">
+
+        <div class="cinema-panel mb-4">
+            <h5 class="cinema-title mb-2">
+                ⚠️ Attention !
+            </h5>
+            <p class="cinema-text mb-0">
+                Voulez-vous vraiment supprimer ce film ?
+                Cette action est définitive.
+            </p>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-4 align-items-center mb-4">
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Name"
+                     class="cinema-poster" />
+            }
+            else
+            {
+                <div class="cinema-poster-placeholder">
+                    🎞️
+                </div>
+            }
+
+            <div class="flex-grow-1">
+                <p class="cinema-muted mb-2">
+                    FILM #@Model.Id
+                </p>
+
+                <h3 class="cinema-title">@Model.Name</h3>
+
+                <span class="cinema-badge">
+                    @(Model.Genre?.Name ?? "Non spécifié")
+                </span>
+            </div>
+        </div>
+
+        <hr class="cinema-divider mb-4" />
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit"
+                        class="cinema-btn cinema-btn-danger">
+                    🗑️ Confirmer la suppression
+                </button>
+
+                <a asp-action="Index"
+                   class="cinema-btn cinema-btn-secondary">
+                    Annuler
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>

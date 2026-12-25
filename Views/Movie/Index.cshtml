@@ -1,0 +1,386 @@
+
+@model List<TP2.Models.Movie>
+@functions {
+    public string GetMovieImage(string movieName)
+    {
+        return movieName.ToLower() switch
+        {
+            "spiderman" => "spiderman.jpg",
+            "avatar" => "avatar.jpg",
+            "batman" => "batman.jpg",
+            "inception" => "inception.jpg",
+            _ => "default.jpg"
+        };
+    }
+}
+@{
+    ViewData["Title"] = "Catalogue de films";
+}
+
+<style>
+    
+body {
+    background: #F7F3EC;
+}
+
+.catalogue-header {
+    background: linear-gradient(120deg, #4B3025, #805039, #B96D43);
+    color: white;
+    border-radius: 22px;
+    padding: 35px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.catalogue-header::after {
+    content: "🎬";
+    position: absolute;
+    right: 35px;
+    top: 10px;
+    font-size: 100px;
+    opacity: 0.13;
+}
+
+.movie-card {
+    border: 1px solid #E9DED1;
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    background: #FFFDFA;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(75, 48, 37, 0.15);
+}
+
+.movie-poster {
+    height: 210px;
+    background: linear-gradient(145deg, #594033, #A6532D, #C58B62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: white;
+    overflow: hidden;
+}
+
+.movie-poster::before {
+    content: "✦";
+    position: absolute;
+    font-size: 150px;
+    opacity: 0.10;
+    transform: rotate(20deg);
+}
+
+.poster-icon {
+    font-size: 65px;
+    z-index: 1;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,0.3));
+}
+
+.poster-id {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(255,255,255,0.18);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    backdrop-filter: blur(5px);
+}
+
+.movie-card .card-body {
+    padding: 20px;
+}
+
+.movie-title {
+    color: #4B3025;
+    font-weight: 700;
+    font-size: 19px;
+    min-height: 48px;
+}
+
+.genre-badge {
+    background: #F2E4D5;
+    color: #94502F;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.availability {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.movie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.movie-actions .btn {
+    flex: 1 1 auto;
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+.section-title {
+    color: #4B3025;
+    font-weight: 700;
+}
+
+.sort-link {
+    color: #A6532D;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.sort-link:hover {
+    color: #6B422E;
+}
+
+.pagination-btn {
+    border-radius: 10px;
+}
+
+/* Boutons des cartes */
+.btn-details {
+    background: #6B422E;
+    color: white;
+    border: 1px solid #6B422E;
+}
+
+.btn-edit {
+    background: #F2E4D5;
+    color: #8B4B2D;
+    border: 1px solid #E4CBB5;
+}
+
+.btn-delete {
+    background: #F8E8E3;
+    color: #A33F2B;
+    border: 1px solid #EBCBC1;
+}
+
+.btn-reviews {
+    background: #E5EBDD;
+    color: #526747;
+    border: 1px solid #CFDCC5;
+}
+
+.btn-rent {
+    background: #78866B;
+    color: white;
+    border: 1px solid #78866B;
+}
+
+.movie-actions .btn:hover {
+    filter: brightness(0.92);
+    transform: translateY(-2px);
+}
+.poster-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover .poster-image {
+    transform: scale(1.06);
+}
+</style>
+
+<div class="container-fluid py-4">
+
+    <!-- HEADER -->
+    <div class="catalogue-header shadow-sm">
+        <div class="position-relative" style="z-index: 1;">
+            <span class="badge bg-light text-dark mb-3">
+                CINEMA COLLECTION
+            </span>
+
+            <h1 class="fw-bold mb-2">Votre univers cinéma</h1>
+
+            <p class="mb-0 text-white-50">
+                Découvrez, gérez et louez vos films préférés.
+            </p>
+        </div>
+    </div>
+
+    <!-- TITLE + ADD BUTTON -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h4 class="section-title mb-1">Explorez le catalogue</h4>
+            <p class="text-secondary mb-0">
+                Retrouvez tous les films disponibles dans votre collection.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-dark px-4 py-2 rounded-3">
+            + Ajouter un film
+        </a>
+    </div>
+
+    <!-- SORT -->
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-action="Index"
+           asp-route-sortOrder="@ViewBag.NameSort"
+           asp-route-page="@ViewBag.Page"
+           class="sort-link">
+            Trier par nom ↕
+        </a>
+    </div>
+
+    <!-- MOVIE CARDS -->
+    <div class="row g-4">
+
+        @foreach (var movie in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+
+                <div class="card movie-card shadow-sm">
+
+                    <!-- POSTER PLACEHOLDER -->
+                    <div class="movie-poster">
+    @if (!string.IsNullOrEmpty(movie.ImageUrl))
+    {
+        <img src="@movie.ImageUrl"
+             alt="@movie.Name"
+             class="poster-image" />
+    }
+    else
+    {
+        <span class="poster-icon">🎞️</span>
+    }
+
+    <span class="poster-id">FILM #@movie.Id</span>
+</div>
+
+                    <div class="card-body">
+
+                        <h5 class="movie-title">
+                            @movie.Name
+                        </h5>
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                            <span class="genre-badge">
+                                @(movie.Genre?.Name ?? "Sans genre")
+                            </span>
+
+                            @if (movie.IsAvailable)
+                            {
+                                <span class="availability text-success">
+                                    ● Disponible
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="availability text-danger">
+                                    ● Déjà loué
+                                </span>
+                            }
+
+                        </div>
+
+                        <hr class="text-secondary opacity-25" />
+
+                        <!-- ACTIONS -->
+                        <div class="movie-actions">
+
+                            <a asp-action="Details"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-outline-dark">
+                                Détails
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-outline-warning">
+                                Modifier
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-outline-danger">
+                                Supprimer
+                            </a>
+
+                            <a asp-controller="Review"
+                               asp-action="Index"
+                               asp-route-movieId="@movie.Id"
+                               class="btn btn-outline-success">
+                                Avis
+                            </a>
+
+                            @if (movie.IsAvailable)
+                            {
+                                <a asp-controller="Rental"
+                                   asp-action="Rent"
+                                   asp-route-movieId="@movie.Id"
+                                   class="btn btn-dark">
+                                    Louer
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-secondary" disabled>
+                                    Indisponible
+                                </button>
+                            }
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="d-flex justify-content-between align-items-center mt-5 flex-wrap gap-3">
+
+        <span class="text-secondary">
+            Page <strong>@ViewBag.Page</strong>
+            sur <strong>@ViewBag.TotalPages</strong>
+        </span>
+
+        <div class="d-flex gap-2">
+
+            @if (ViewBag.Page != null && (int)ViewBag.Page > 1)
+            {
+                <a asp-action="Index"
+                   asp-route-page="@((int)ViewBag.Page - 1)"
+                   asp-route-sortOrder="@ViewBag.CurrentSort"
+                   class="btn btn-outline-dark pagination-btn">
+                    ← Précédent
+                </a>
+            }
+
+            @if (ViewBag.Page != null &&
+                 ViewBag.TotalPages != null &&
+                 (int)ViewBag.Page < (int)ViewBag.TotalPages)
+            {
+                <a asp-action="Index"
+                   asp-route-page="@((int)ViewBag.Page + 1)"
+                   asp-route-sortOrder="@ViewBag.CurrentSort"
+                   class="btn btn-dark pagination-btn">
+                    Suivant →
+                </a>
+            }
+
+        </div>
+    </div>
+
+</div>

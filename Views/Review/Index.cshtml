@@ -1,0 +1,112 @@
+@model List<TP2.Models.Review>
+
+@{
+    ViewData["Title"] = "Avis des films";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CUSTOMER REVIEWS
+        </span>
+        <h1>💬 Avis des films</h1>
+        <p class="mb-0">Découvrez les avis enregistrés dans MongoDB.</p>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h4 class="cinema-title mb-1">Les avis des clients</h4>
+            <p class="cinema-muted mb-0">
+                Notes, commentaires et impressions.
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           asp-route-movieId="@ViewBag.MovieId"
+           class="cinema-btn cinema-btn-primary">
+            + Ajouter un avis
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="cinema-card text-center">
+            <div style="font-size:45px;">💬</div>
+            <h5 class="cinema-title mt-2">Aucun avis pour le moment</h5>
+            <p class="cinema-muted mb-0">
+                Soyez le premier à partager votre opinion !
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var review in Model)
+            {
+                <div class="col-12 col-md-6">
+
+                    <div class="cinema-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="cinema-badge">
+                                🎬 Film #@review.MovieId
+                            </span>
+
+                            <span style="color:#B96D43;font-weight:600;">
+                                @review.Rating / 5
+                            </span>
+                        </div>
+
+                        <div class="mb-3" style="font-size:21px;color:#C58B32;">
+                            @for (int i = 0; i < review.Rating; i++)
+                            {
+                                <span>★</span>
+                            }
+
+                            @for (int i = review.Rating; i < 5; i++)
+                            {
+                                <span style="color:#E9DED1;">★</span>
+                            }
+                        </div>
+
+                        <p class="cinema-text mb-3">
+                            @review.Comment
+                        </p>
+
+                        <div class="mb-4">
+                            @foreach (var tag in review.Tags)
+                            {
+                                <span class="badge rounded-pill me-1 mb-1"
+                                      style="background:#E5EBDD;color:#526747;">
+                                    @tag
+                                </span>
+                            }
+                        </div>
+
+                        <hr class="cinema-divider" />
+
+                        <form asp-action="Delete" method="post">
+                            <input type="hidden"
+                                   name="id"
+                                   value="@review.Id" />
+
+                            <input type="hidden"
+                                   name="movieId"
+                                   value="@ViewBag.MovieId" />
+
+                            <button type="submit"
+                                    class="cinema-btn cinema-btn-soft-danger">
+                                🗑️ Supprimer cet avis
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>

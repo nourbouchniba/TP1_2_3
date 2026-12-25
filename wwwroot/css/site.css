@@ -1,0 +1,237 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* =========================================
+   DESIGN COMMUN DES PAGES CINEMA
+   Palette identique au Catalogue
+========================================= */
+
+body {
+  background-color: #F7F3EC;
+}
+
+/* Conteneur principal */
+.cinema-page {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+/* En-tête commun */
+.cinema-header {
+  background: linear-gradient(120deg, #4B3025, #805039, #B96D43);
+  color: white;
+  border-radius: 22px;
+  padding: 28px 32px;
+  margin-bottom: 25px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(75, 48, 37, 0.12);
+}
+
+.cinema-header::after {
+  content: "🎬";
+  position: absolute;
+  right: 30px;
+  top: 5px;
+  font-size: 85px;
+  opacity: 0.13;
+}
+
+.cinema-header h1,
+.cinema-header h2 {
+  color: white;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.cinema-header p,
+.cinema-header span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cartes */
+.cinema-card {
+  background: #FFFDFA;
+  border: 1px solid #E9DED1;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 25px rgba(75, 48, 37, 0.09);
+}
+
+/* Titres et textes */
+.cinema-title {
+  color: #4B3025;
+  font-weight: 700;
+}
+
+.cinema-text {
+  color: #805039;
+}
+
+.cinema-muted {
+  color: #946B56;
+}
+
+/* Sections */
+.cinema-panel {
+  background: #F7F3EC;
+  border: 1px solid #E9DED1;
+  border-radius: 15px;
+  padding: 18px;
+}
+
+.cinema-divider {
+  border-color: #E9DED1;
+  opacity: 1;
+}
+
+/* Images */
+.cinema-poster {
+  width: 150px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(75, 48, 37, 0.18);
+}
+
+.cinema-poster-placeholder {
+  width: 150px;
+  height: 220px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #594033, #A6532D, #C58B62);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+}
+
+/* Formulaires */
+.cinema-page .form-label {
+  color: #4B3025;
+  font-weight: 600;
+}
+
+.cinema-page .form-control,
+.cinema-page .form-select {
+  border: 1px solid #E9DED1;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background-color: #FFFDFA;
+}
+
+.cinema-page .form-control:focus,
+.cinema-page .form-select:focus {
+  border-color: #B96D43;
+  box-shadow: 0 0 0 0.2rem rgba(185, 109, 67, 0.17);
+}
+
+/* Boutons communs */
+.cinema-btn {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 10px 17px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.cinema-btn:hover {
+  filter: brightness(0.92);
+  transform: translateY(-2px);
+}
+
+.cinema-btn-primary {
+  background: #6B422E;
+  color: white;
+  border-color: #6B422E;
+}
+
+.cinema-btn-green {
+  background: #78866B;
+  color: white;
+  border-color: #78866B;
+}
+
+.cinema-btn-secondary {
+  background: #F2E4D5;
+  color: #8B4B2D;
+  border-color: #E4CBB5;
+}
+
+.cinema-btn-danger {
+  background: #A33F2B;
+  color: white;
+  border-color: #A33F2B;
+}
+
+.cinema-btn-soft-danger {
+  background: #F8E8E3;
+  color: #A33F2B;
+  border-color: #EBCBC1;
+}
+
+.cinema-badge {
+  display: inline-block;
+  background: #F2E4D5;
+  color: #94502F;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cinema-review {
+  background: #FFFDFA;
+  border: 1px solid #E9DED1;
+  border-radius: 14px;
+  padding: 17px;
+  margin-bottom: 13px;
+}
+
+@media (max-width: 576px) {
+  .cinema-header {
+      padding: 23px 20px;
+  }
+
+  .cinema-header::after {
+      right: 12px;
+      font-size: 60px;
+  }
+
+  .cinema-card {
+      padding: 18px;
+  }
+}

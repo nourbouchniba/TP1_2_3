@@ -1,0 +1,91 @@
+@model List<TP2.Models.Customer>
+
+@{
+    ViewData["Title"] = "Liste des clients";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CUSTOMER MANAGEMENT
+        </span>
+        <h1>👥 Nos clients</h1>
+        <p class="mb-0">Consultez les clients et leurs informations d'abonnement.</p>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h4 class="cinema-title mb-1">Liste des clients</h4>
+            <p class="cinema-muted mb-0">
+                Informations et avantages des abonnements.
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="cinema-btn cinema-btn-primary">
+            + Ajouter un client
+        </a>
+    </div>
+
+    <div class="cinema-card p-0 overflow-hidden">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead style="background:#6B422E;color:white;">
+                    <tr>
+                        <th class="p-3">ID</th>
+                        <th class="p-3">Nom</th>
+                        <th class="p-3">Email</th>
+                        <th class="p-3">Type d'abonnement</th>
+                        <th class="p-3">Réduction</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td class="p-3 cinema-muted">
+                                #@customer.Id
+                            </td>
+
+                            <td class="p-3 cinema-title">
+                                @customer.Name
+                            </td>
+
+                            <td class="p-3 cinema-text">
+                                @customer.Email
+                            </td>
+
+                            <td class="p-3">
+                                <span class="cinema-badge">
+                                    @(customer.MembershipType?.Name ?? "Non spécifié")
+                                </span>
+                            </td>
+
+                            <td class="p-3">
+                                <span class="badge rounded-pill px-3 py-2"
+                                      style="background:#E5EBDD;color:#526747;">
+                                    @(customer.MembershipType?.DiscountPercent ?? 0) %
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3 mb-4">
+        <span class="cinema-badge">
+            @Model.Count client(s)
+        </span>
+    </div>
+
+   
+
+</div>

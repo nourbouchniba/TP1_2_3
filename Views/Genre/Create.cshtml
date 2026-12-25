@@ -1,0 +1,59 @@
+@model TP2.Models.Genre
+
+@{
+    ViewData["Title"] = "Ajouter un genre";
+}
+
+<div class="cinema-page">
+
+    <div class="cinema-header">
+        <span class="badge bg-light mb-2" style="color:#805039;">
+            CINEMA COLLECTION
+        </span>
+        <h1>🏷️ Nouveau genre</h1>
+        <p class="mb-0">Ajoutez une catégorie à votre catalogue cinéma.</p>
+    </div>
+
+    <div class="cinema-card mx-auto" style="max-width:650px;">
+
+        <h4 class="cinema-title mb-4">Informations du genre</h4>
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label">
+                    Nom du genre
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Ex : Science-fiction" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <hr class="cinema-divider mb-4" />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit"
+                        class="cinema-btn cinema-btn-green">
+                    ✔ Enregistrer
+                </button>
+
+                <a asp-action="Index"
+                   class="cinema-btn cinema-btn-secondary">
+                    Retour
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
